@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MAP</title>
+</head>
+<body>
+<p id="demo"></p>
+<p id="demo2"></p>
+<p id="demo1"></p>
+<p id="demo3"></p>
+<p id="demo4"></p>
+<h6>Map Group By</h6>
+<p id="demo5"></p>
+
+<script>
+    const personMap = new Map();
+    personMap.set("name", "Ali");
+    personMap.set("age", 25); 
+
+    let ageExist= personMap.has("age")? personMap.get("age"): "Age: Not Found";
+
+    document.getElementById("demo").innerHTML= personMap.get("name") + ", " + 
+    ageExist + "<br>Number of entries in MAP: " + personMap.size + 
+    " <br> Age Exist: " + personMap.has("age");
+
+    let text = "";
+    personMap.forEach(function (value, key) {
+            text += key + " → " + value + "<br>";        
+    });
+
+    /*
+    for (let [key, value] of personMap) {
+    text += key + " → " + value + "<br>";
+    }
+    */
+
+    document.getElementById("demo2").innerHTML= text;
+
+    personMap.delete("age");
+
+    ageExist= personMap.has("age")? personMap.get("age"): "Age: Not Found";
+
+    document.getElementById("demo1").innerHTML= personMap.get("name") + ", " + 
+    ageExist + "<br>Number of entries in MAP: " + personMap.size + 
+    " <br> Age Exist: " + personMap.has("age");
+
+    const user = {id:1};   
+    /*roles.forEach((value, key) => {
+     console.log(key.id + " → " + value);
+    });*/
+    const userRole = new Map();
+
+    userRole.set(user, "Admin");
+
+    document.getElementById("demo3").innerHTML=userRole.get(user);
+
+
+    let fruits = ["apple", "banana", "apple", "orange", "banana", "apple"];
+
+    const fruitMap = new Map();
+    let text2="";
+    for (let fruit of fruits) {
+        fruitMap.has(fruit)? fruitMap.set(fruit, fruitMap.get(fruit) + 1) : fruitMap.set(fruit, 1);   
+    };
+
+    for (let [key, value] of fruitMap) {
+    text2 += key + " → " + value + "<br>";
+    }
+
+    document.getElementById("demo4").innerHTML = text2;
+
+    //let XMap = new Map([ ["apple", 3], ["banana", 2], ["orange", 1]]);
+
+    let num = [1,2,3,4,5,6,7,8,9,10];
+
+    function EvenOrOdd(n){    //Map.groupBy calls your function once for each element of the array. So your function should handle one number at a time, not the whole array.
+        return n % 2 ==0 ? "Even":"Odd"; // Even/Odd will be the keys of Map
+    }
+
+    const resultMap = Map.groupBy(num, EvenOrOdd); // groupBy: method groups elements of an object according to string values returned from a callback function.
+    let txt1 = " ";
+    for (const x of resultMap.entries()) {
+    txt1 += x + " | ";
+    }
+
+    let txt = "Even Numbers: " + resultMap.get("Even").join(" ") + " <br> Odd Numbers: " + resultMap.get("Odd").join(" ");
+    
+    document.getElementById("demo5").innerHTML = "Array: " + txt1 + "<br>" + txt;
+
+</script>
+</body>
+</html>

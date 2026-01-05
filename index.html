@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JAVASCRIPT</title>
+</head>
+<body>
+    <p id="demo"></p>
+    <p id="demo1"></p>
+
+<script>
+   const fruits = ["Apple", "Mango", "Orange", "Banana", "Grapes", "Kiwi"];
+   document.getElementById("demo").innerHTML=fruits.copyWithin(3, 0, 2); //array.copyWithin(target, start, end)
+   //toSpliced(start position, removed, "new things to add",...) - returns new array
+   // splice() make changes to original array
+
+
+   let pricesUSD = [10, 20, 30];
+   let pricesPKR = pricesUSD.map(price => price * 280); // You must return something inside map()
+  // document.getElementById("demo1").innerHTML=pricesPKR;
+
+
+   let students = [
+    { name: "Ali", subjects: ["Math", "English"] },
+    { name: "Sara", subjects: ["Science"] }
+    ];
+
+    let allSubjects = students.flatMap(s => s.subjects);
+    document.getElementById("demo1").innerHTML=allSubjects[1];
+
+    const fruits = ["Apple", "Banana", "Mango"];
+
+    for (let index of fruits.keys()) {
+    console.log(index, fruits[index]);
+    }
+</script>
+</body>
+</html>
